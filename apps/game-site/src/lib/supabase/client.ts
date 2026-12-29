@@ -1,0 +1,13 @@
+import { createBrowserClient } from '@supabase/ssr';
+import type { Database } from '@membership-platform/shared';
+import {
+  PUBLIC_SUPABASE_URL,
+  PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+} from '$app/env/public';
+
+export function createClient() {
+  return createBrowserClient<Database>(
+    PUBLIC_SUPABASE_URL,
+    PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+  );
+}
