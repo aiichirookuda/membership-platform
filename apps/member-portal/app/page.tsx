@@ -1,4 +1,5 @@
 import { getProfile } from "@/lib/profile/getProfile";
+import { ProfileEditForm } from "@/components/profile/ProfileEditForm";
 
 export default async function Home() {
   const profile = await getProfile();
@@ -20,6 +21,8 @@ export default async function Home() {
           <dd className="ml-4">{profile.bio ?? "未設定"}</dd>
         </div>
       </dl>
+
+      <ProfileEditForm initialValues={{ displayName: profile.displayName, bio: profile.bio ?? "" }} />
     </div>
   );
 }
